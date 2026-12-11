@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="《痛點》MV 彩蛋：Apple &amp; Hank 婚禮回函。此頁不蒐集任何個人資料。">
+  <title>Apple &amp; Hank｜您是否會出席？</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card" id="card">
+    <header class="brand">
+      <p class="eyebrow">婚禮回函</p>
+      <h1>
+        <span class="name">Apple</span>
+        <span class="amp" aria-hidden="true">&amp;</span>
+        <span class="name">Hank</span>
+      </h1>
+      <p class="aka">Hank　陳浩</p>
+      <div class="ornament" aria-hidden="true">
+        <svg viewBox="0 0 88 28" width="88" height="28" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 14h24"/>
+          <path d="M56 14h24"/>
+          <path d="M44 6c-3.2 3.4-5 6.4-5 8.6 0 2.2 1.8 4 4 4s4-1.8 4-4c0-2.2-1.8-5.2-3-8.6z"/>
+          <path d="M40.5 14.5c-2 .8-3.6 2.4-3.2 4.2.4 1.6 2.2 2.3 3.6 1.6"/>
+          <path d="M47.5 14.5c2 .8 3.6 2.4 3.2 4.2-.4 1.6-2.2 2.3-3.6 1.6"/>
+        </svg>
+      </div>
+    </header>
+
+    <section class="ask" id="step-ask">
+      <h2>您是否會出席？</h2>
+      <div class="choices">
+        <button type="button" class="opt" id="btn-attend" data-go="attend">出席</button>
+        <button type="button" class="opt" id="btn-decline" data-go="decline">不克出席</button>
+      </div>
+    </section>
+
+    <form class="survey" id="form-attend" hidden>
+      <p class="intro" tabindex="-1">請幫我們準備座位與餐食。</p>
+
+      <fieldset>
+        <legend>出席人數</legend>
+        <div class="stepper-row">
+          <span class="lab" id="lab-adults">大人</span>
+          <div class="stepper" data-stepper="adults">
+            <button type="button" class="step minus" data-for="adults" data-delta="-1" aria-label="減少大人人數">−</button>
+            <span class="count" id="count-adults" aria-labelledby="lab-adults">1</span>
+            <button type="button" class="step plus" data-for="adults" data-delta="1" aria-label="增加大人人數">+</button>
+          </div>
+        </div>
+        <div class="stepper-row">
+          <span class="lab" id="lab-children">兒童</span>
+          <div class="stepper" data-stepper="children">
+            <button type="button" class="step minus" data-for="children" data-delta="-1" aria-label="減少兒童人數">−</button>
+            <span class="count" id="count-children" aria-labelledby="lab-children">0</span>
+            <button type="button" class="step plus" data-for="children" data-delta="1" aria-label="增加兒童人數">+</button>
+          </div>
+        </div>
+        <div class="subblock" id="seat-block" hidden>
+          <p class="lab">是否需要兒童座椅</p>
+          <div class="seg" role="group" aria-label="是否需要兒童座椅">
+            <button type="button" class="seg-btn" data-field="seats-needed" data-value="yes">需要</button>
+            <button type="button" class="seg-btn is-on" data-field="seats-needed" data-value="no">不需要</button>
+          </div>
+          <div class="stepper-row tight" id="seat-count-row" hidden>
+            <span class="lab" id="lab-seats">座椅張數</span>
+            <div class="stepper">
+              <button type="button" class="step minus" data-for="seats" data-delta="-1" aria-label="減少座椅張數">−</button>
+              <span class="count" id="count-seats" aria-labelledby="lab-seats">1</span>
+              <button type="button" class="step plus" data-for="seats" data-delta="1" aria-label="增加座椅張數">+</button>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>用餐</legend>
+        <div class="stepper-row">
+          <span class="lab" id="lab-meat">葷食人數</span>
+          <div class="stepper">
+            <button type="button" class="step minus" data-for="meat" data-delta="-1" aria-label="減少葷食人數">−</button>
+            <span class="count" id="count-meat" aria-labelledby="lab-meat">1</span>
+            <button type="button" class="step plus" data-for="meat" data-delta="1" aria-label="增加葷食人數">+</button>
+          </div>
+        </div>
+        <div class="stepper-row">
+          <span class="lab" id="lab-veg">素食人數</span>
+          <div class="stepper">
+            <button type="button" class="step minus" data-for="veg" data-delta="-1" aria-label="減少素食人數">−</button>
+            <span class="count" id="count-veg" aria-labelledby="lab-veg">0</span>
+            <button type="button" class="step plus" data-for="veg" data-delta="1" aria-label="增加素食人數">+</button>
+          </div>
+        </div>
+        <p class="hint">葷食與素食人數合計，應等於出席人數。</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>您是哪一方的賓客</legend>
+        <div class="chips sides" role="radiogroup" aria-label="您是哪一方的賓客" aria-required="true">
+          <button type="button" class="chip chip-side" role="radio" aria-checked="false" data-field="side" data-value="groom">新郎 <span lang="en">Hank</span> 的親友</button>
+          <button type="button" class="chip chip-side" role="radio" aria-checked="false" data-field="side" data-value="bride">新娘 <span lang="en">Apple</span> 的親友</button>
+          <button type="button" class="chip chip-side" role="radio" aria-checked="false" data-field="side" data-value="both">雙方共同的朋友</button>
+        </div>
+        <p class="hint" id="side-hint" hidden>請先選擇您是哪一方的賓客。</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>怎麼認識的 <span class="opt-note">可不填</span></legend>
+        <div class="chips" role="radiogroup" aria-label="怎麼認識的，可不填">
+          <button type="button" class="chip" role="radio" aria-checked="false" data-field="how" data-value="family">家人</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-field="how" data-value="work">同事</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-field="how" data-value="school">同學</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-field="how" data-value="friend">朋友</button>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>其他</legend>
+        <div class="pair">
+          <p class="lab">是否需要喜帖紙本</p>
+          <div class="seg" role="group" aria-label="是否需要喜帖紙本">
+            <button type="button" class="seg-btn" data-field="invite" data-value="yes">是</button>
+            <button type="button" class="seg-btn is-on" data-field="invite" data-value="no">否</button>
+          </div>
+        </div>
+        <div class="pair">
+          <p class="lab">是否需要停車</p>
+          <div class="seg" role="group" aria-label="是否需要停車">
+            <button type="button" class="seg-btn" data-field="parking" data-value="yes">是</button>
+            <button type="button" class="seg-btn is-on" data-field="parking" data-value="no">否</button>
+          </div>
+        </div>
+        <div class="stepper-row tight" id="parking-count-row" hidden>
+          <span class="lab" id="lab-cars">車位數</span>
+          <div class="stepper">
+            <button type="button" class="step minus" data-for="cars" data-delta="-1" aria-label="減少車位數">−</button>
+            <span class="count" id="count-cars" aria-labelledby="lab-cars">1</span>
+            <button type="button" class="step plus" data-for="cars" data-delta="1" aria-label="增加車位數">+</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="opt submit">送出回函</button>
+      <button type="button" class="again back">返回</button>
+    </form>
+
+    <form class="survey" id="form-decline" hidden>
+      <p class="intro" tabindex="-1">謝謝你告訴我們。若方便，也歡迎留下<span class="nowrap">祝福</span>。</p>
+
+      <fieldset>
+        <legend>祝福的話</legend>
+        <label class="sr-only" for="blessing">祝福的話</label>
+        <textarea id="blessing" name="blessing" rows="4" maxlength="200" placeholder="寫下想對新人說的話" autocomplete="off"></textarea>
+      </fieldset>
+
+      <fieldset class="gift">
+        <legend>禮金</legend>
+        <p class="demo-note">此為《痛點》彩蛋示範，不會實際收款或轉帳。</p>
+        <div class="pay-row" role="group" aria-label="禮金示範">
+          <button type="button" class="pay" data-pay="mobile">
+            <svg class="pay-icon" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="8" y="5" width="16" height="22" rx="2.5"/>
+              <path d="M13 9h6"/>
+              <path d="M12 16.5c2.4-1.8 5.6-1.8 8 0"/>
+              <path d="M14 19c1.4-1 2.6-1 4 0"/>
+            </svg>
+            <span>行動支付</span>
+          </button>
+          <button type="button" class="pay" data-pay="scan">
+            <svg class="pay-icon" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 13V9h4"/>
+              <path d="M24 13V9h-4"/>
+              <path d="M8 19v4h4"/>
+              <path d="M24 19v4h-4"/>
+              <rect x="13" y="13" width="6" height="6"/>
+            </svg>
+            <span>掃碼</span>
+          </button>
+          <button type="button" class="pay" data-pay="transfer">
+            <svg class="pay-icon" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 13h18l-3.5-3.5"/>
+              <path d="M25 19H7l3.5 3.5"/>
+            </svg>
+            <span>轉帳</span>
+          </button>
+        </div>
+        <p class="pay-line" id="pay-line" hidden>心意收到了，祝福會替你送到。</p>
+      </fieldset>
+
+      <button type="submit" class="opt submit">送出回函</button>
+      <button type="button" class="again back">返回</button>
+    </form>
+
+    <div class="reply" id="reply" hidden tabindex="-1">
+      <p class="lead" id="reply-lead"></p>
+      <p class="sub" id="reply-sub"></p>
+      <p class="extra" id="reply-extra"></p>
+      <button type="button" class="again" id="again">再想一次</button>
+    </div>
+  </main>
+
+  <footer>
+    <p class="credit">
+      <cite>《痛點》</cite> MV
+      <span class="dot" aria-hidden="true">／</span>
+      <a href="https://artemismg.vip" rel="noopener noreferrer">夜夜生歌－奧思定作品集</a>
+    </p>
+    <p class="privacy">此頁面不蒐集任何個人資料</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
